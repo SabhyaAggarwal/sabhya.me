@@ -1,0 +1,24 @@
+# Project sites served at sabhya.me/<repo>/ (formerly GitHub Pages).
+# (study-agent-app is a server app with API routes, so it cannot be static.)
+# repo                        branch                                 build
+Happy-Birthday-Sabhya         copilot/countdown-app                  static
+waffles-website               main                                   static
+website-hackclub              main                                   static
+smart-door-control            main                                   static
+SarthakBiswas                 copilot/redirect-to-youtube-instantly  static
+skribbl-irl                   copilot/create-skribbl-helper          static
+smart-door                    main                                   static
+Food-to-Recipe-Convertor      main                                   static
+CODEDEX-DECEMBER              main                                   static
+Tambola                       housie-counter                         static
+CODEDEX-DECEMBER-CHALLENGE    copilot/create-time-changer-game       static
+Manim-AI-Code-Generator       main                                   static
+Blank                         hi                                     static
+Happy-Birthday-Diva           main                                   static
+Stock-Market-Simulator        main                                   static
+Happy-bday-Mummy              main                                   static
+Ruchika-Mam                   main                                   static
+VAC-with-Camera               main                                   static
+Website                       main                                   static
+My-Website                    main                                   static
+reactjs18-3d-portfolio        main                                   vite
