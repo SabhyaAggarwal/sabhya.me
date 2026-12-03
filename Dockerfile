@@ -15,7 +15,7 @@ WORKDIR /pages
 # Depend on the site build so the two Node builds run one after the other
 # instead of in parallel (together they ran the builder out of memory).
 COPY --from=build /app/package.json /tmp/after-site-build
-COPY pages/ ./
+COPY projects/ ./
 ENV NODE_OPTIONS=--max-old-space-size=2048
 # Bump to force a fresh fetch of every project without changing code.
 ARG PAGES_REV=1
