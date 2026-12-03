@@ -10,7 +10,7 @@ import {
   useReducedMotion,
   type Variants,
 } from "framer-motion";
-import { profile, projects, more, GITHUB, type Project } from "@/data";
+import { profile, projects, more, hosted, GITHUB, type Project } from "@/data";
 
 const rise: Variants = {
   hidden: { opacity: 0, y: 40 },
@@ -319,9 +319,27 @@ export default function Classic() {
         </ul>
       </section>
 
+      <section className="more">
+        <motion.div className="section-label" variants={rise} initial="hidden" whileInView="show" viewport={{ once: true }}>
+          04 · Web projects, hosted here
+        </motion.div>
+        <ul>
+          {hosted.map((h, i) => (
+            <motion.li key={h.path} variants={rise} custom={i % 4} initial="hidden" whileInView="show" viewport={{ once: true }}>
+              <a href={h.path}>
+                <span className="more-tag">Web</span>
+                <span className="more-title">{h.title}</span>
+                <span className="more-blurb">{h.blurb}</span>
+                <span className="arrow">→</span>
+              </a>
+            </motion.li>
+          ))}
+        </ul>
+      </section>
+
       <section id="contact" className="contact">
         <motion.div className="section-label" variants={rise} initial="hidden" whileInView="show" viewport={{ once: true }}>
-          04 · Contact
+          05 · Contact
         </motion.div>
         <motion.a
           href={GITHUB}

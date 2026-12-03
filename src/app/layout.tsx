@@ -7,7 +7,7 @@ import "./globals.css";
 import { profile } from "@/data";
 
 const TITLE = `${profile.name}: student developer & hardware maker`;
-const DESC = `${profile.name} is a student developer and maker from Delhi, India. Core contributor to PancakeSlicer; designs PCBs and custom keyboards, builds macOS apps and Go tools. Explore the portfolio by driving around a 3D circuit board.`;
+const DESC = `${profile.name}, a student developer and maker from Delhi. PancakeSlicer core contributor; PCBs, custom keyboards, macOS apps and Go tools.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sabhya.me"),

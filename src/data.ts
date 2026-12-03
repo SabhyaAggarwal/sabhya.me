@@ -136,8 +136,6 @@ export const more: { title: string; blurb: string; href: string; tag: string }[]
   { title: "USB-C Hub", blurb: "One USB-C upstream, two USB-C downstream ports.", href: `${GITHUB}/SABHYA_USB_HUB`, tag: "PCB" },
   { title: "Pathfinder", blurb: "Three switches, RGB logic and a rainbow when you press them all.", href: `${GITHUB}/Pathfinder`, tag: "PCB" },
   { title: "YSWS Catalog", blurb: "Contributor to Hack Club's You Ship, We Ship catalog.", href: "https://github.com/hackclub/YSWS-Catalog", tag: "Community" },
-  { title: "Tambola", blurb: "A housie counter for the web, plus a native Swift app.", href: `${GITHUB}/Tambola`, tag: "Web" },
-  { title: "Stock Market Simulator", blurb: "Play with investment strategies without losing real money.", href: `${GITHUB}/Stock-Market-Simulator`, tag: "Web" },
   { title: "Multiplayer Chess", blurb: "Real-time chess in the browser.", href: `${GITHUB}/Multiplayer-Chess`, tag: "Web" },
 ];
 
@@ -154,3 +152,18 @@ export const zones: { id: string; pos: [number, number]; radius: number; ref: st
 ];
 
 export const projectById = (id: string) => projects.find((p) => p.id === id)!;
+
+// Older web projects served from this site at sabhya.me/<repo>/ (they used to be on GitHub Pages).
+export const hosted: { title: string; blurb: string; path: string }[] = [
+  { title: "Manim AI Code Generator", blurb: "Describe an animation in plain English and get Manim code back.", path: "/Manim-AI-Code-Generator/" },
+  { title: "Stock Market Simulator", blurb: "Try out investment strategies without risking real money.", path: "/Stock-Market-Simulator/" },
+  { title: "Food to Recipe Convertor", blurb: "Turn a photo of food into a recipe with ingredients and steps.", path: "/Food-to-Recipe-Convertor/" },
+  { title: "Skribbl IRL", blurb: "A helper for playing Skribbl-style drawing games in real life.", path: "/skribbl-irl/" },
+  { title: "Tambola", blurb: "A housie / tambola number counter.", path: "/Tambola/" },
+  { title: "VAC with Camera", blurb: "A virtual audio cable from mic to speakers, plus a camera view.", path: "/VAC-with-Camera/" },
+  { title: "Smart Door Remote", blurb: "A web remote for my smart door.", path: "/smart-door-control/" },
+  { title: "Echoes of Ages", blurb: "My Codédex December challenge entry.", path: "/CODEDEX-DECEMBER/" },
+  { title: "Chronos Shift", blurb: "A Codédex challenge game about the changing of time.", path: "/CODEDEX-DECEMBER-CHALLENGE/" },
+  { title: "Three.js 3D portfolio", blurb: "An earlier React + Three.js portfolio experiment.", path: "/reactjs18-3d-portfolio/" },
+  { title: "Hack Club website", blurb: "A personal website made for Hack Club.", path: "/website-hackclub/" },
+];
