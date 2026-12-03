@@ -5,13 +5,18 @@ COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV NODE_OPTIONS=--max-old-space-size=2048
 RUN npm run build
 
 # --- fetch the project sites that used to live on GitHub Pages ---
 FROM node:22-alpine AS pages
 RUN apk add --no-cache git
 WORKDIR /pages
+# Depend on the site build so the two Node builds run one after the other
+# instead of in parallel (together they ran the builder out of memory).
+COPY --from=build /app/package.json /tmp/after-site-build
 COPY pages/ ./
+ENV NODE_OPTIONS=--max-old-space-size=2048
 # Bump to force a fresh fetch of every project without changing code.
 ARG PAGES_REV=1
 RUN OUT=/pages/out sh fetch-pages.sh
