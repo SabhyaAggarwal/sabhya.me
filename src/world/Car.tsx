@@ -140,7 +140,7 @@ export function Car() {
           <meshStandardMaterial color="#141418" roughness={0.4} />
         </mesh>
         <Label
-          font="/fonts/JetBrainsMono-Bold.woff"
+          font="/fonts/IBMPlexMono-SemiBold.woff"
           fontSize={0.17}
           position={[0, 0.94, 0.15]}
           rotation={[-Math.PI / 2, 0, 0]}

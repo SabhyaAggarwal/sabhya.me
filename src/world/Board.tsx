@@ -9,8 +9,8 @@ export const HALF = 80; // drivable half-size of the board
 const SILK = "#f2eee3";
 const COPPER = "#d9a441";
 const MASK = "#0d4a35";
-const FONT = "/fonts/SpaceGrotesk-Bold.woff";
-const MONO = "/fonts/JetBrainsMono-Bold.woff";
+const FONT = "/fonts/ShareTech.woff";
+const MONO = "/fonts/IBMPlexMono-SemiBold.woff";
 
 // Deterministic PRNG so the board looks the same on every visit.
 function rng(seed: number) {

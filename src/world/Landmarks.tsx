@@ -8,8 +8,8 @@ import { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial } from "three";
 import { zones } from "@/data";
 import { car, setUI } from "./state";
 
-const MONO = "/fonts/JetBrainsMono-Bold.woff";
-const FONT = "/fonts/SpaceGrotesk-Bold.woff";
+const MONO = "/fonts/IBMPlexMono-SemiBold.woff";
+const FONT = "/fonts/ShareTech.woff";
 const at = (id: string) => {
   const z = zones.find((z) => z.id === id)!;
   return [z.pos[0], 0, z.pos[1]] as [number, number, number];

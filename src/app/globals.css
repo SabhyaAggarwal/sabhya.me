@@ -10,8 +10,10 @@
   --mint: #5dffa8;
   --lav: #b9a6f0;
   --mask: #0d4a35;
-  --sans: "Space Grotesk", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  /* PCB silkscreen: stroke-style display, plain technical body */
+  --display: "Share Tech", "IBM Plex Sans", system-ui, sans-serif;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 * { box-sizing: border-box; }
@@ -356,3 +358,16 @@ section.about, section.work, section.more, section.contact { position: relative;
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
+
+/* ---- Silkscreen type: headings in the display face. Share Tech has one
+   weight, so no faux-bold, and no tight negative tracking. ---- */
+.brand, .intro h1, .nogl h1, .mega, .zone-card h2, .marquee-track span,
+.featured h2, .card h3, .more-title, .big-link, .classic-foot, .coin-pill {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.intro h1, .nogl h1, .mega { text-transform: uppercase; letter-spacing: 0.02em; line-height: 0.92; }
+.mega { letter-spacing: 0.01em; }
+.zone-card h2, .featured h2, .card h3 { letter-spacing: 0.005em; }
+.btn-start, .btn-ghost { font-weight: 600; letter-spacing: 0; }
