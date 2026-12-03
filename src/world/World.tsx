@@ -146,6 +146,29 @@ function Minimap() {
   );
 }
 
+function CoinCounter() {
+  const coins = useUI((s) => s.coins);
+  const total = useUI((s) => s.coinsTotal);
+  const done = total > 0 && coins === total;
+  return (
+    <AnimatePresence>
+      {coins > 0 && (
+        <motion.div
+          className={`coin-pill ${done ? "done" : ""}`}
+          initial={{ y: -20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -20, opacity: 0 }}
+        >
+          <motion.span key={coins} className="coin-icon" initial={{ scale: 1.8, rotate: -40 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 400, damping: 12 }}>
+            ◎
+          </motion.span>
+          {done ? "All DuinoCoin mined!" : `${coins} / ${total} DUCO`}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 function ZoneCard() {
   const zone = useUI((s) => s.zone);
   const started = useUI((s) => s.started);
@@ -243,6 +266,8 @@ export default function World() {
   const [touch, setTouch] = useState(false);
   useKeyboard();
   useEffect(() => {
+    // ?debug exposes live car state for automated drive tests
+    if (new URLSearchParams(window.location.search).has("debug")) (window as unknown as { __car: typeof car }).__car = car;
     setGl(hasWebGL());
     setTouch(window.matchMedia("(pointer: coarse)").matches);
   }, []);
@@ -271,6 +296,7 @@ export default function World() {
         </nav>
       </header>
       {started && <Minimap />}
+      {started && <CoinCounter />}
       <ZoneCard />
       {started && touch && <Joystick />}
       {started && !touch && (

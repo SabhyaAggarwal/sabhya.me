@@ -7,13 +7,13 @@ import { Vector3 } from "three";
 export const input = { kx: 0, ky: 0, jx: 0, jy: 0, jump: false, reset: false };
 export const car = { pos: new Vector3(0, 1, 6), heading: 0, speed: 0 };
 
-type UI = { started: boolean; zone: string | null; ready: boolean };
-let ui: UI = { started: false, zone: null, ready: false };
+type UI = { started: boolean; zone: string | null; ready: boolean; coins: number; coinsTotal: number };
+let ui: UI = { started: false, zone: null, ready: false, coins: 0, coinsTotal: 0 };
 const subs = new Set<() => void>();
 
 export function setUI(patch: Partial<UI>) {
   const next = { ...ui, ...patch };
-  if (next.started === ui.started && next.zone === ui.zone && next.ready === ui.ready) return;
+  if ((Object.keys(next) as (keyof UI)[]).every((k) => next[k] === ui[k])) return;
   ui = next;
   subs.forEach((f) => f());
 }

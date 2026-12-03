@@ -1,11 +1,12 @@
 "use client";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { RigidBody, CuboidCollider, CylinderCollider } from "@react-three/rapier";
 import { RoundedBox } from "@react-three/drei";
 import { Label } from "./Label";
-import { Group, Mesh } from "three";
+import { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial } from "three";
 import { zones } from "@/data";
+import { car, setUI } from "./state";
 
 const MONO = "/fonts/JetBrainsMono-Bold.woff";
 const FONT = "/fonts/SpaceGrotesk-Bold.woff";
@@ -36,6 +37,11 @@ function Pancake() {
     <group position={at("pancake")}>
       <RigidBody type="fixed" colliders={false}>
         <CuboidCollider args={[4.2, 0.4, 4.2]} position={[0, 0.4, 0]} />
+        {/* the pancake stack being printed */}
+        <CylinderCollider args={[1.05, 2.15]} position={[0, 1.85, 0]} />
+        {/* top frame rails */}
+        <CuboidCollider args={[4, 0.2, 0.2]} position={[0, 7, -3.8]} />
+        <CuboidCollider args={[4, 0.2, 0.2]} position={[0, 7, 3.8]} />
         {[[-3.8, -3.8], [3.8, -3.8], [-3.8, 3.8], [3.8, 3.8]].map(([x, z]) => (
           <CuboidCollider key={`${x}${z}`} args={[0.3, 3.5, 0.3]} position={[x, 3.5, z]} />
         ))}
@@ -168,6 +174,9 @@ function Loom() {
       <RigidBody type="fixed" colliders={false}>
         <CuboidCollider args={[0.35, 3, 0.35]} position={[-4.2, 3, 0]} />
         <CuboidCollider args={[0.35, 3, 0.35]} position={[4.2, 3, 0]} />
+        {/* the wall of threads between the posts, and the top beam */}
+        <CuboidCollider args={[3.9, 2.8, 0.2]} position={[0, 3.2, 0]} />
+        <CuboidCollider args={[4.6, 0.25, 0.3]} position={[0, 6.1, 0]} />
       </RigidBody>
       {[-4.2, 4.2].map((x) => (
         <mesh key={x} position={[x, 3, 0]} castShadow>
@@ -215,6 +224,7 @@ function SpaceSweep() {
     <group position={at("spacesweep")}>
       <RigidBody type="fixed" colliders={false}>
         <CylinderCollider args={[0.5, 4.4]} position={[0, 0.5, 0]} />
+        <CylinderCollider args={[0.25, 0.7]} position={[0, 1.1, 0]} />
       </RigidBody>
       <mesh position={[0, 0.35, 0]} receiveShadow castShadow>
         <cylinderGeometry args={[4.6, 4.6, 0.7, 48]} />
@@ -243,19 +253,128 @@ function SpaceSweep() {
 }
 
 /* ---------- U5 DuinoMiner: three chips and floating coins ---------- */
-function Miner() {
-  const coins = useRef<Group>(null);
+// Coin spots relative to the miner: a ring on the ground, plus one above each chip (jump for those).
+const COINS: [number, number, number][] = [
+  ...Array.from({ length: 6 }, (_, i): [number, number, number] => {
+    const a = (i / 6) * Math.PI * 2 + 0.3;
+    return [Math.cos(a) * 6, 1.1, Math.sin(a) * 4.8];
+  }),
+  [-2.3, 1.9, 0.4],
+  [0, 1.9, 0.4],
+  [2.3, 1.9, 0.4],
+];
+const RESPAWN_S = 6;
+
+let audio: AudioContext | null = null;
+function chime() {
+  try {
+    audio ??= new AudioContext();
+    const t = audio.currentTime;
+    [988, 1319].forEach((f, i) => {
+      const o = audio!.createOscillator();
+      const g = audio!.createGain();
+      o.type = "triangle";
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + i * 0.08);
+      g.gain.exponentialRampToValueAtTime(0.12, t + i * 0.08 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.08 + 0.25);
+      o.connect(g).connect(audio!.destination);
+      o.start(t + i * 0.08);
+      o.stop(t + i * 0.08 + 0.3);
+    });
+  } catch {
+    /* no audio, no problem */
+  }
+}
+
+function Coins({ origin }: { origin: [number, number, number] }) {
+  const group = useRef<Group>(null);
+  const rings = useRef<Group>(null);
+  // time each coin was picked up (null = still there)
+  const taken = useRef<(number | null)[]>(COINS.map(() => null));
+  const allAt = useRef<number | null>(null);
+  useEffect(() => setUI({ coins: 0, coinsTotal: COINS.length }), []);
+
   useFrame(({ clock }) => {
     const t = clock.elapsedTime;
-    coins.current?.children.forEach((c, i) => {
-      c.rotation.y = t * 2 + i;
-      c.position.y = 2.4 + Math.sin(t * 2 + i * 1.3) * 0.35;
+    const cy = car.pos.y + 0.55; // car body centre
+    group.current?.children.forEach((c, i) => {
+      const [x, y, z] = COINS[i];
+      const mesh = c as Mesh;
+      const mat = mesh.material as MeshStandardMaterial;
+      const ring = rings.current?.children[i] as Mesh | undefined;
+      const got = taken.current[i];
+      if (got === null) {
+        const wx = origin[0] + x;
+        const wz = origin[2] + z;
+        if (Math.hypot(car.pos.x - wx, car.pos.z - wz) < 1.7 && Math.abs(cy - y) < 1.3) {
+          taken.current[i] = t;
+          chime();
+          setUI({ coins: taken.current.filter((v) => v !== null).length });
+          if (taken.current.every((v) => v !== null)) allAt.current = t;
+        }
+        c.visible = true;
+        c.rotation.z = t * 2 + i; // spin (coin is stood on its edge)
+        c.position.set(x, y + Math.sin(t * 2 + i * 1.3) * 0.2, z);
+        c.scale.setScalar(Math.min(1, c.scale.x + 0.08)); // pops back in after a respawn
+        mat.opacity = 1;
+        if (ring) ring.visible = false;
+        return;
+      }
+      // collected: whirl up, grow, fade out, with a ring burst on the ground
+      const k = Math.min(1, (t - got) / 0.6);
+      const e = 1 - (1 - k) * (1 - k);
+      c.visible = k < 1;
+      c.rotation.z += 0.6;
+      c.position.y = y + e * 2.2;
+      c.scale.setScalar(1 + e * 0.6);
+      mat.opacity = 1 - k;
+      if (ring) {
+        ring.visible = k < 1;
+        ring.scale.setScalar(0.5 + e * 2.5);
+        (ring.material as MeshBasicMaterial).opacity = 0.8 * (1 - k);
+      }
+      if (k >= 1) c.scale.setScalar(0.01);
     });
+    // all mined: put them back after a short pause
+    if (allAt.current !== null && t - allAt.current > RESPAWN_S) {
+      taken.current = COINS.map(() => null);
+      allAt.current = null;
+      setUI({ coins: 0 });
+    }
   });
+
   return (
-    <group position={at("duinominer")}>
+    <>
+      <group ref={group}>
+        {COINS.map(([x, y, z], i) => (
+          <mesh key={i} position={[x, y, z]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+            <cylinderGeometry args={[0.6, 0.6, 0.14, 32]} />
+            <meshStandardMaterial color="#ffc93c" metalness={0.9} roughness={0.25} emissive="#7a5200" emissiveIntensity={0.35} transparent />
+          </mesh>
+        ))}
+      </group>
+      <group ref={rings}>
+        {COINS.map(([x, , z], i) => (
+          <mesh key={i} position={[x, 0.08, z]} rotation={[-Math.PI / 2, 0, 0]} visible={false}>
+            <ringGeometry args={[0.55, 0.7, 40]} />
+            <meshBasicMaterial color="#ffd75e" transparent depthWrite={false} />
+          </mesh>
+        ))}
+      </group>
+    </>
+  );
+}
+
+function Miner() {
+  const origin = at("duinominer");
+  return (
+    <group position={origin}>
       <RigidBody type="fixed" colliders={false}>
         <CuboidCollider args={[3.6, 0.3, 2.4]} position={[0, 0.3, 0]} />
+        {[-2.3, 0, 2.3].map((x) => (
+          <CuboidCollider key={x} args={[0.8, 0.2, 1.3]} position={[x, 0.8, 0.4]} />
+        ))}
       </RigidBody>
       <mesh position={[0, 0.3, 0]} castShadow receiveShadow>
         <boxGeometry args={[7.2, 0.6, 4.8]} />
@@ -271,14 +390,7 @@ function Miner() {
         <boxGeometry args={[2.4, 0.3, 0.9]} />
         <meshStandardMaterial color="#0b0b10" emissive="#5ec8ff" emissiveIntensity={0.6} />
       </mesh>
-      <group ref={coins}>
-        {[-2.3, 0, 2.3].map((x) => (
-          <mesh key={x} position={[x, 2.4, 0.4]} rotation={[Math.PI / 2, 0, 0]} castShadow>
-            <cylinderGeometry args={[0.7, 0.7, 0.14, 32]} />
-            <meshStandardMaterial color="#ffc93c" metalness={0.9} roughness={0.25} emissive="#7a5200" emissiveIntensity={0.3} />
-          </mesh>
-        ))}
-      </group>
+      <Coins origin={origin} />
     </group>
   );
 }
