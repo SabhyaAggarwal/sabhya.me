@@ -20,4 +20,8 @@
   <url><loc>https://sabhya.me/Website/</loc><lastmod>2026-12-03</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://sabhya.me/My-Website/</loc><lastmod>2026-12-03</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://sabhya.me/reactjs18-3d-portfolio/</loc><lastmod>2026-12-03</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <!-- Public apps on sabhya.me subdomains. Google accepts these because the
+       Search Console property is the whole sabhya.me domain. -->
+  <url><loc>https://free-pancake.apps.sabhya.me/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://study-agent.sabhya.me/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
