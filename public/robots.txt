@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sabhya.me/sitemap.xml
