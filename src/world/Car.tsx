@@ -4,7 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { RigidBody, CuboidCollider, type RapierRigidBody } from "@react-three/rapier";
 import { Group, Quaternion, Vector3, MathUtils } from "three";
 import { Label } from "./Label";
-import { car, input, getUI } from "./state";
+import { car, input, getUI, bump } from "./state";
 import { zones } from "@/data";
 
 const MAX = 14; // m/s forward
@@ -28,6 +28,8 @@ export function Car() {
   const chassis = useRef<Group>(null);
   const roll = useRef(0);
   const jumpLatch = useRef(false);
+  // what we asked the physics for last frame, to spot crashes
+  const asked = useRef({ x: 0, z: 0, vy: 0 });
 
   useFrame((_, rawDt) => {
     const b = body.current;
@@ -46,12 +48,22 @@ export function Car() {
     const cur = v.x * fwd.x + v.z * fwd.z;
     const grounded = p.y < 1.1 && Math.abs(v.y) < 1.5;
 
+    // Crash: we asked for one velocity and the world gave us much less.
+    const lost = Math.hypot(asked.current.x - v.x, asked.current.z - v.z);
+    if (lost > 4) {
+      bump(Math.min(1, (lost - 3) / 9));
+      if (lost > 8) navigator.vibrate?.(40);
+    }
+    // Hard landing after a jump or a fall.
+    if (asked.current.vy < -9 && v.y > -2) bump(Math.min(0.5, (-asked.current.vy - 8) / 14));
+
     const target = throttle * (throttle > 0 ? MAX : MAX * 0.55);
     const k = throttle !== 0 ? 2.6 : 1.4;
     let speed = grounded ? MathUtils.lerp(cur, target, 1 - Math.exp(-dt * k)) : cur;
     if (Math.abs(speed) < 0.02 && throttle === 0) speed = 0;
 
     b.setLinvel({ x: fwd.x * speed, y: v.y, z: fwd.z * speed }, true);
+    asked.current = { x: fwd.x * speed, z: fwd.z * speed, vy: v.y };
     const turn = steer * MathUtils.clamp(speed / 5, -1, 1) * 2.3;
     b.setAngvel({ x: 0, y: turn, z: 0 }, true);
 
@@ -66,6 +78,7 @@ export function Car() {
       b.setLinvel({ x: 0, y: 0, z: 0 }, true);
       b.setRotation({ x: 0, y: 0, z: 0, w: 1 }, true);
       input.reset = false;
+      asked.current = { x: 0, z: 0, vy: 0 };
     }
 
     car.pos.set(p.x, p.y, p.z);

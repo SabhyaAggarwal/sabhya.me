@@ -7,12 +7,13 @@ import { DirectionalLight, Vector3, Object3D } from "three";
 import { Car } from "./Car";
 import { Board } from "./Board";
 import { Landmarks } from "./Landmarks";
-import { car, setUI } from "./state";
+import { car, setUI, shake } from "./state";
 import { zones } from "@/data";
 
 const OFFSET = new Vector3(8, 20, 19);
 const look = new Vector3();
 const want = new Vector3();
+const reduceMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function Rig() {
   const { camera, size } = useThree();
@@ -29,13 +30,24 @@ function Rig() {
     return () => void scene.remove(target.current);
   }, [camera, scene]);
 
-  useFrame((_, dt) => {
+  useFrame(({ clock }, dt) => {
     const k = 1 - Math.exp(-dt * 3.5);
     // look a little ahead of the car so you see where you're going
     want.set(car.pos.x - Math.sin(car.heading) * car.speed * 0.25, 0, car.pos.z - Math.cos(car.heading) * car.speed * 0.25);
     look.lerp(want, k);
     camera.position.lerp(want.clone().addScaledVector(OFFSET, zoom), k);
     camera.lookAt(look);
+
+    // Crash shake: a few layered sines (smoother than random jitter), fading fast.
+    if (shake.amount > 0.001) {
+      const s = reduceMotion ? 0 : shake.amount;
+      const t = clock.elapsedTime * 38;
+      camera.position.x += (Math.sin(t) + Math.sin(t * 2.3) * 0.5) * s * 0.55;
+      camera.position.y += (Math.sin(t * 1.7 + 1) + Math.sin(t * 3.1) * 0.4) * s * 0.4;
+      camera.position.z += Math.sin(t * 1.3 + 2) * s * 0.35;
+      camera.rotation.z += Math.sin(t * 0.9 + 3) * s * 0.03;
+      shake.amount *= Math.exp(-dt * 5);
+    }
 
     if (sun.current) {
       sun.current.position.set(look.x + 18, 30, look.z + 10);

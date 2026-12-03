@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { input, car, setUI, useUI, getUI } from "./state";
+import { input, car, shake, setUI, useUI, getUI } from "./state";
 import { projectById, zones, profile, GITHUB } from "@/data";
 import { HALF } from "./Board";
 
@@ -267,7 +267,7 @@ export default function World() {
   useKeyboard();
   useEffect(() => {
     // ?debug exposes live car state for automated drive tests
-    if (new URLSearchParams(window.location.search).has("debug")) (window as unknown as { __car: typeof car }).__car = car;
+    if (new URLSearchParams(window.location.search).has("debug")) Object.assign(window, { __car: car, __shake: shake });
     setGl(hasWebGL());
     setTouch(window.matchMedia("(pointer: coarse)").matches);
   }, []);
