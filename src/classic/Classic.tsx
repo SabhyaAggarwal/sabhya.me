@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import {
   motion,
   useMotionValue,
@@ -104,7 +104,7 @@ function Hero() {
         </motion.div>
         <h1 className="mega" aria-label={profile.name}>
           {words.map((w, wi) => (
-            <span key={wi} className="word">
+            <Fragment key={wi}>{wi > 0 && " "}<span className="word">
               {w.split("").map((c, i) => (
                 <motion.span
                   key={i}
@@ -115,7 +115,7 @@ function Hero() {
                   {c}
                 </motion.span>
               ))}
-            </span>
+            </span></Fragment>
           ))}
         </h1>
         <motion.p className="lede" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>

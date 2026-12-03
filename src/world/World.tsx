@@ -1,7 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { input, car, setUI, useUI, getUI } from "./state";
 import { projectById, zones, profile, GITHUB } from "@/data";
@@ -221,7 +221,7 @@ function Intro() {
             <div className="eyebrow">sabhya.me · rev 2026</div>
             <h1 aria-label={profile.name}>
               {words.map((w, wi) => (
-                <span key={wi} className="intro-word">
+                <Fragment key={wi}>{wi > 0 && " "}<span className="intro-word">
                   {w.split("").map((c, i) => (
                     <motion.span
                       key={i}
@@ -232,7 +232,7 @@ function Intro() {
                       {c}
                     </motion.span>
                   ))}
-                </span>
+                </span></Fragment>
               ))}
             </h1>
             <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>

@@ -7,6 +7,13 @@ export const profile = {
   name: "Sabhya Aggarwal",
   handle: "SabhyaAggarwal",
   location: "Delhi, India",
+  // Other places that are me. Add LinkedIn, X, Instagram, etc. here: search engines use
+  // this list (JSON-LD sameAs) to tie them all to the same person.
+  sameAs: [
+    "https://github.com/SabhyaAggarwal",
+    "https://sabhyaaggarwal.github.io/",
+  ],
+  avatar: "https://avatars.githubusercontent.com/SabhyaAggarwal?s=460",
   tagline: "Student. Maker. I design PCBs, build slicers and ship tools.",
   short:
     "I blend software and hardware: custom keyboards and RP2040 boards on one side, a non-planar 3D-printer slicer, macOS apps and Go services on the other.",

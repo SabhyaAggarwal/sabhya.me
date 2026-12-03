@@ -1,0 +1,16 @@
+# Sabhya Aggarwal
+
+> Sabhya Aggarwal is a student developer and hardware maker from Delhi, India. Core contributor to PancakeSlicer (a self-hostable non-planar 3D-printer slicer). Designs PCBs and custom keyboards, builds macOS apps and Go tools, and is part of the Hack Club community.
+
+- [Home (3D portfolio)](https://sabhya.me/): drive a car around a circuit board; each component is a project.
+- [About & projects](https://sabhya.me/classic): the same content as a normal page.
+- [GitHub](https://github.com/SabhyaAggarwal)
+
+## Projects
+
+- [PancakeSlicer](https://github.com/ZimengXiong/PancakeSlicer): core contributor. Non-planar slicer on the OrcaSlicer engine. https://pancake.cooking/
+- [GritLoom](https://github.com/SabhyaAggarwal/gritloom): honest engaged-time tracking for AI-assisted building.
+- [SpaceSweep](https://github.com/SabhyaAggarwal/SpaceSweep): native SwiftUI storage cleaner for macOS.
+- [Hack Pack, reverse engineered](https://github.com/SabhyaAggarwal/hackpack-reverse-engineered-public): docs, CAD and BOMs for every CrunchLabs Hack Pack.
+- [DuinoMiner](https://github.com/SabhyaAggarwal/DuinoMiner): DuinoCoin mining PCB with three RP2040s.
+- [AnyClaude](https://github.com/SabhyaAggarwal/AnyClaude): point Claude Code at any gateway.
