@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { input, car, shake, setUI, useUI, getUI } from "./state";
 import { projectById, zones, profile, GITHUB } from "@/data";
 import { HALF } from "./Board";
+import { track } from "@/track";
 
 const Experience = dynamic(() => import("./Experience"), { ssr: false });
 
@@ -35,7 +36,10 @@ function useKeyboard() {
       if (k === "r") input.reset = true;
       if (k === "enter" && getUI().started) {
         const z = getUI().zone;
-        if (z) window.open(projectById(z).links[0].href, "_blank", "noopener");
+        if (z) {
+          track("open", { zone: z });
+          window.open(projectById(z).links[0].href, "_blank", "noopener");
+        }
       }
       keys.add(k);
       sync();
@@ -172,6 +176,9 @@ function CoinCounter() {
 function ZoneCard() {
   const zone = useUI((s) => s.zone);
   const started = useUI((s) => s.started);
+  useEffect(() => {
+    if (started && zone) track("zone", { id: zone });
+  }, [started, zone]);
   const p = zone ? projectById(zone) : null;
   return (
     <AnimatePresence>
@@ -272,6 +279,12 @@ export default function World() {
     setTouch(window.matchMedia("(pointer: coarse)").matches);
   }, []);
   const started = useUI((s) => s.started);
+  useEffect(() => {
+    if (started) track("start", { touch: window.matchMedia("(pointer: coarse)").matches });
+  }, [started]);
+  useEffect(() => {
+    if (gl === false) track("no_webgl");
+  }, [gl]);
 
   if (gl === false) {
     return (

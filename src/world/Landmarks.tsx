@@ -7,6 +7,7 @@ import { Label } from "./Label";
 import { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial } from "three";
 import { zones } from "@/data";
 import { car, setUI } from "./state";
+import { track } from "@/track";
 
 const MONO = "/fonts/IBMPlexMono-SemiBold.woff";
 const FONT = "/fonts/ShareTech.woff";
@@ -310,8 +311,13 @@ function Coins({ origin }: { origin: [number, number, number] }) {
         if (Math.hypot(car.pos.x - wx, car.pos.z - wz) < 1.7 && Math.abs(cy - y) < 1.3) {
           taken.current[i] = t;
           chime();
-          setUI({ coins: taken.current.filter((v) => v !== null).length });
-          if (taken.current.every((v) => v !== null)) allAt.current = t;
+          const got = taken.current.filter((v) => v !== null).length;
+          setUI({ coins: got });
+          track("coin", { n: got });
+          if (taken.current.every((v) => v !== null)) {
+            allAt.current = t;
+            track("all_coins");
+          }
         }
         c.visible = true;
         c.rotation.z = t * 2 + i; // spin (coin is stood on its edge)
