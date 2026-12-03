@@ -213,7 +213,7 @@ function Silkscreen() {
         SABHYA AGGARWAL
       </Label>
       <Label font={MONO} fontSize={0.9} letterSpacing={0.1} position={[0, 0, -2.4]} rotation={[-Math.PI / 2, 0, 0]} color={SILK} anchorX="center" anchorY="middle">
-        STUDENT · MAKER · DELHI, IN · REV 2026
+        DELHI, INDIA · REV 2026
       </Label>
       <Label font={MONO} fontSize={0.6} position={[0, 0, 22]} rotation={[-Math.PI / 2, 0, 0]} color={SILK} fillOpacity={0.6} anchorX="center" anchorY="middle">
         {"// I USE ARCH BTW"}

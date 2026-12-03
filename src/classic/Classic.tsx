@@ -100,7 +100,7 @@ function Hero() {
       <Traces />
       <motion.div className="hero-inner" style={{ y, opacity: fade }}>
         <motion.div className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}>
-          <span className="status-dot" /> {profile.location} · student · maker
+          <span className="status-dot" /> {profile.location}
         </motion.div>
         <h1 className="mega" aria-label={profile.name}>
           {words.map((w, wi) => (
@@ -278,7 +278,7 @@ export default function Classic() {
 
       <section id="about" className="about">
         <motion.div className="section-label" variants={rise} initial="hidden" whileInView="show" viewport={{ once: true }}>
-          01 · About
+          About
         </motion.div>
         <div className="about-grid">
           {profile.about.map((para, i) => (
@@ -291,7 +291,7 @@ export default function Classic() {
 
       <section id="work" className="work">
         <motion.div className="section-label" variants={rise} initial="hidden" whileInView="show" viewport={{ once: true }}>
-          02 · Selected work
+          Projects
         </motion.div>
         <Featured />
         <div className="grid">
@@ -303,7 +303,7 @@ export default function Classic() {
 
       <section className="more">
         <motion.div className="section-label" variants={rise} initial="hidden" whileInView="show" viewport={{ once: true }}>
-          03 · Also on the bench
+          More things I've made
         </motion.div>
         <ul>
           {more.map((m, i) => (
@@ -321,7 +321,7 @@ export default function Classic() {
 
       <section className="more">
         <motion.div className="section-label" variants={rise} initial="hidden" whileInView="show" viewport={{ once: true }}>
-          04 · Web projects, hosted here
+          Web projects on this site
         </motion.div>
         <ul>
           {hosted.map((h, i) => (
@@ -339,7 +339,7 @@ export default function Classic() {
 
       <section id="contact" className="contact">
         <motion.div className="section-label" variants={rise} initial="hidden" whileInView="show" viewport={{ once: true }}>
-          05 · Contact
+          Contact
         </motion.div>
         <motion.a
           href={GITHUB}
@@ -351,14 +351,14 @@ export default function Classic() {
           whileInView="show"
           viewport={{ once: true }}
         >
-          Let&apos;s build something <span>↗</span>
+          Say hi on GitHub <span>↗</span>
         </motion.a>
         <p className="muted">github.com/{profile.handle} · {profile.location}</p>
       </section>
 
       <footer className="classic-foot">
         <span>© {new Date().getFullYear()} {profile.name}</span>
-        <span>I use Arch, btw.</span>
+        <a href="https://github.com/SabhyaAggarwal/sabhya.me">Source on GitHub</a>
       </footer>
     </div>
   );

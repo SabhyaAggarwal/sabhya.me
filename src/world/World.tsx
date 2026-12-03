@@ -238,11 +238,11 @@ function Intro() {
             <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }}>
               {profile.tagline}
               <br />
-              This is my portfolio, printed on a circuit board. Drive around and park next to things.
+              This site is a circuit board you can drive around. Park next to a part to see what it is.
             </motion.p>
             <motion.div className="intro-actions" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.15 }}>
               <button className="btn-start" disabled={!ready} onClick={() => setUI({ started: true })}>
-                {ready ? "Start driving" : "Etching the board…"}
+                {ready ? "Start driving" : "Loading the board…"}
               </button>
               <Link href="/classic" className="btn-ghost">
                 Just show me the info

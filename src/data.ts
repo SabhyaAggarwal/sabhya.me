@@ -14,13 +14,13 @@ export const profile = {
     "https://sabhyaaggarwal.github.io/",
   ],
   avatar: "https://avatars.githubusercontent.com/SabhyaAggarwal?s=460",
-  tagline: "Student. Maker. I design PCBs, build slicers and ship tools.",
+  tagline: "I make circuit boards, keyboards and software, mostly for fun.",
   short:
-    "I blend software and hardware: custom keyboards and RP2040 boards on one side, a non-planar 3D-printer slicer, macOS apps and Go services on the other.",
+    "I'm a student in Delhi. I design circuit boards and keyboards, and I write software, mostly in TypeScript, Go and Swift.",
   about: [
-    "I'm a student from Delhi who can't decide between hardware and software, so I do both. Most weeks that means routing a PCB in KiCad, then going back to a TypeScript or Go codebase.",
-    "I'm a core contributor to PancakeSlicer, a self-hostable non-planar slicer built on the OrcaSlicer engine. I've also designed a stack of my own boards: a steno/QWERTY keyboard, a macropad, a DuinoCoin miner and an RP2040 dev board that looks cheap on purpose.",
-    "I hang out in the Hack Club community, contribute to its YSWS catalog, and run bots that keep support channels sane. And yes, I use Arch, btw.",
+    "I'm a student in Delhi and I've been building things on GitHub since May 2025. Some weeks I'm routing a PCB in KiCad, other weeks I'm deep in a TypeScript or Go project.",
+    "The biggest thing I work on is PancakeSlicer, a 3D printer slicer that can do non-planar prints. I'm one of its main contributors. I've also made a few boards of my own: a keyboard that switches between steno and QWERTY, a macropad, a DuinoCoin miner, and an RP2040 board I made look cheap on purpose.",
+    "I'm in the Hack Club Slack a lot. I've contributed to the YSWS catalog and I run a couple of bots there. I use Arch, btw.",
   ],
   stack: [
     "C++", "TypeScript", "Python", "Go", "Swift", "React", "Docker",
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     kind: "software",
     featured: true,
     blurb:
-      "A self-hostable, non-planar 3D-printer slicer with a native web UI, built on the OrcaSlicer C++ engine. Runs as one Docker container or a desktop app and sends straight to Bambu, Klipper, OctoPrint and PrusaLink.",
+      "A slicer for 3D printers that can print in curved, non-planar layers. It's built on OrcaSlicer's engine, runs in the browser from one Docker container (or as a desktop app), and sends prints straight to Bambu, Klipper, OctoPrint or PrusaLink.",
     tags: ["C++", "TypeScript", "Docker", "Non-planar"],
     links: [
       { label: "pancake.cooking", href: "https://pancake.cooking/" },
@@ -61,7 +61,7 @@ export const projects: Project[] = [
     title: "GritLoom",
     kind: "software",
     blurb:
-      "An open-source activity tracker for people building with AI. A tiny local Go agent turns editor, test and git signals into honest engaged-time sessions, with tamper-evident evidence bundles for reviewers.",
+      "Tracks how long you actually spend building when you work with AI tools. A small Go program on your computer works it out from your editor, tests and git, and you can export the results to show someone.",
     tags: ["Go", "SQLite", "React", "Privacy"],
     links: [{ label: "GitHub", href: `${GITHUB}/gritloom` }],
   },
@@ -70,7 +70,7 @@ export const projects: Project[] = [
     title: "SpaceSweep",
     kind: "software",
     blurb:
-      "A native SwiftUI storage cleaner for macOS. It finds Xcode junk, package caches, build folders and forgotten downloads, with last-opened dates and risk labels. No Electron, no telemetry.",
+      "A Mac app that finds what's eating your disk: Xcode leftovers, package caches, old build folders and downloads you forgot about. It shows when you last opened each one and how safe it is to delete.",
     tags: ["Swift", "SwiftUI", "macOS"],
     links: [{ label: "GitHub", href: `${GITHUB}/SpaceSweep` }],
   },
@@ -79,7 +79,7 @@ export const projects: Project[] = [
     title: "Hack Pack, reverse engineered",
     kind: "hardware",
     blurb:
-      "Independent docs for every CrunchLabs Hack Pack box: compile-checked code, reconstructed CAD, full BOMs and source-checked wiring, detailed enough to build each box without a kit.",
+      "Docs for every CrunchLabs Hack Pack box: code that compiles, rebuilt CAD files, parts lists and wiring. Enough to build one without buying the kit.",
     tags: ["C++", "CAD", "Arduino", "Docs"],
     links: [{ label: "GitHub", href: `${GITHUB}/hackpack-reverse-engineered-public` }],
   },
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     title: "Keyboards & macropads",
     kind: "hardware",
     blurb:
-      "Polyglot, a keyboard that flips between stenography and QWERTY; a Number Pad on a XIAO RP2040; and SabhyaPad, a six-key QMK macropad. All designed in KiCad and Onshape.",
+      "Polyglot switches between stenography and QWERTY. The Number Pad runs on a XIAO RP2040, and SabhyaPad is a six-key macropad running QMK. I designed them in KiCad and Onshape.",
     tags: ["KiCad", "QMK", "RP2040", "Onshape"],
     links: [
       { label: "Polyglot", href: `${GITHUB}/Polyglot-Keyboard` },
@@ -101,7 +101,7 @@ export const projects: Project[] = [
     title: "DuinoMiner",
     kind: "hardware",
     blurb:
-      "A PCB that mines DuinoCoin with three Raspberry Pi Picos, a Wemos D1 mini for Wi-Fi and an OLED that walks you through setup. Not worth much, a lot of fun.",
+      "A board with three Raspberry Pi Picos that mine DuinoCoin, a Wemos D1 mini for Wi-Fi, and an OLED screen that walks you through setup. It earns basically nothing, but it was fun to make.",
     tags: ["PCB", "RP2040", "ESP8266"],
     links: [{ label: "GitHub", href: `${GITHUB}/DuinoMiner` }],
   },
@@ -110,7 +110,7 @@ export const projects: Project[] = [
     title: "AnyClaude & tools",
     kind: "software",
     blurb:
-      "AnyClaude points Claude Code at your own AI gateway. Plus Flick-Fetch (a yt-dlp video downloader for the boot.dev hackathon) and a Manim generator that turns plain English into math animations.",
+      "AnyClaude lets you point Claude Code at your own AI gateway. Also here: Flick-Fetch, a yt-dlp downloader I made for the boot.dev hackathon, and a Manim generator that turns a plain-English description into a math animation.",
     tags: ["Shell", "Python", "Flask"],
     links: [
       { label: "AnyClaude", href: `${GITHUB}/AnyClaude` },
@@ -123,7 +123,7 @@ export const projects: Project[] = [
     title: "Say hi",
     kind: "community",
     blurb:
-      "Everything I build ends up on GitHub. Open an issue, star something, or come find me in the Hack Club Slack.",
+      "Everything I make goes on GitHub. Open an issue there, or find me in the Hack Club Slack.",
     tags: ["GitHub", "Hack Club"],
     links: [{ label: "github.com/SabhyaAggarwal", href: GITHUB }],
   },
