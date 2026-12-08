@@ -10,7 +10,7 @@ import {
   useReducedMotion,
   type Variants,
 } from "framer-motion";
-import { profile, projects, more, hosted, GITHUB, type Project } from "@/data";
+import { profile, projects, more, hosted, domains, GITHUB, type Project } from "@/data";
 
 const rise: Variants = {
   hidden: { opacity: 0, y: 40 },
@@ -331,6 +331,24 @@ export default function Classic() {
                 <span className="more-title">{h.title}</span>
                 <span className="more-blurb">{h.blurb}</span>
                 <span className="arrow">→</span>
+              </a>
+            </motion.li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="more">
+        <motion.div className="section-label" variants={rise} initial="hidden" whileInView="show" viewport={{ once: true }}>
+          My other domains
+        </motion.div>
+        <ul>
+          {domains.map((d, i) => (
+            <motion.li key={d.href} variants={rise} custom={i % 4} initial="hidden" whileInView="show" viewport={{ once: true }}>
+              <a href={d.href}>
+                <span className="more-tag">Site</span>
+                <span className="more-title">{d.title}</span>
+                <span className="more-blurb">{d.blurb}</span>
+                <span className="arrow">↗</span>
               </a>
             </motion.li>
           ))}

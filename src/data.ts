@@ -12,6 +12,9 @@ export const profile = {
   sameAs: [
     "https://github.com/SabhyaAggarwal",
     "https://sabhyaaggarwal.github.io/",
+    "https://sabhya.cfd/",
+    "https://sabhya.vip/",
+    "https://sabhya.ai/",
   ],
   avatar: "https://avatars.githubusercontent.com/SabhyaAggarwal?s=460",
   tagline: "I make circuit boards, keyboards and software, mostly for fun.",
@@ -123,9 +126,15 @@ export const projects: Project[] = [
     title: "Say hi",
     kind: "community",
     blurb:
-      "Everything I make goes on GitHub. Open an issue there, or find me in the Hack Club Slack.",
+      "Everything I make goes on GitHub. Open an issue there, or find me in the Hack Club Slack. I also have a few other domains, each a different small site.",
     tags: ["GitHub", "Hack Club"],
-    links: [{ label: "github.com/SabhyaAggarwal", href: GITHUB }],
+    links: [
+      { label: "github.com/SabhyaAggarwal", href: GITHUB },
+      { label: "sabhya.cfd", href: "https://sabhya.cfd/" },
+      { label: "sabhya.vip", href: "https://sabhya.vip/" },
+      { label: "sabhya.ai", href: "https://sabhya.ai/" },
+      { label: "sabhya.host", href: "/sabhya.host/" },
+    ],
   },
 ];
 
@@ -149,6 +158,14 @@ export const zones: { id: string; pos: [number, number]; radius: number; ref: st
   { id: "spacesweep", pos: [32, 20], radius: 9, ref: "U4" },
   { id: "duinominer", pos: [-14, 40], radius: 8, ref: "U5" },
   { id: "terminal", pos: [16, 40], radius: 8, ref: "U6" },
+];
+
+// My other domains. Each one is its own small site that does something different.
+export const domains: { title: string; blurb: string; href: string }[] = [
+  { title: "sabhya.cfd", blurb: "A wind tunnel with my name in it. Stir the live fluid simulation, then read the report.", href: "https://sabhya.cfd/" },
+  { title: "sabhya.vip", blurb: "You're on the list. Get your pass and see tonight's lineup.", href: "https://sabhya.vip/" },
+  { title: "sabhya.ai", blurb: "Chat with sabhya-1, a language model with exactly one parameter: me.", href: "https://sabhya.ai/" },
+  { title: "sabhya.host", blurb: "Log in as a guest to a shell and poke around for my projects.", href: "/sabhya.host/" },
 ];
 
 export const projectById = (id: string) => projects.find((p) => p.id === id)!;

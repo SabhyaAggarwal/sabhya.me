@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { profile, projects, more, hosted } from "@/data";
+import { profile, projects, more, hosted, domains } from "@/data";
 
 // Plain-HTML version of everything on the 3D board, for search engines and
 // screen readers. The canvas itself has no text a crawler can read.
@@ -40,6 +40,14 @@ export function AboutText() {
         {hosted.map((h) => (
           <li key={h.path}>
             <a href={h.path}>{h.title}</a>: {h.blurb}
+          </li>
+        ))}
+      </ul>
+      <h2>Other domains</h2>
+      <ul>
+        {domains.map((d) => (
+          <li key={d.href}>
+            <a href={d.href}>{d.title}</a>: {d.blurb}
           </li>
         ))}
       </ul>
